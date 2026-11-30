@@ -8,13 +8,13 @@ import {
   FaEnvelope,
   FaWhatsapp
 } from 'react-icons/fa';
-import { portfolioData } from '../../data/portfolio';
+import { portfolioData, resolveAsset } from '../../data/portfolio';
 
 export const Hero: React.FC = () => {
   const { personal, socialLinks } = portfolioData;
   const [imageError, setImageError] = useState(false);
   // profile1.png is a landscape upper-body shot — face is already centered
-  const heroImg = personal.heroImage;
+  const heroImg = resolveAsset(personal.heroImage);
 
   // Helper to retrieve social links safely
   const getSocialUrl = (name: string) => {
@@ -62,7 +62,7 @@ export const Hero: React.FC = () => {
               Profile Photo Placeholder
             </p>
             <p className="text-[11px] text-neutral-500 mt-1">
-              Place image at public/images/profile.png
+              Place image at public/images/profile1.png
             </p>
           </div>
         )}

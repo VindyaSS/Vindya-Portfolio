@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { portfolioData } from '../../data/portfolio';
+import { portfolioData, resolveAsset } from '../../data/portfolio';
 
 export const About: React.FC = () => {
   const { personal } = portfolioData;
@@ -36,7 +36,7 @@ export const About: React.FC = () => {
               {!imageError ? (
                 <div className="aspect-[3/4] overflow-hidden">
                   <img
-                    src={personal.profileImage}
+                    src={resolveAsset(personal.profileImage)}
                     alt={`${personal.name} — ${personal.role}`}
                     onError={() => setImageError(true)}
                     className="w-full h-full object-cover object-center"

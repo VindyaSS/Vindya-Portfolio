@@ -106,6 +106,28 @@ export interface PortfolioData {
   };
 }
 
+/**
+ * Resolves an asset path against Vite's BASE_URL (import.meta.env.BASE_URL).
+ * Ensures compatibility with both GitHub Pages subpaths (/Vindya-Portfolio/)
+ * and custom domain root paths (/), as well as localhost dev.
+ */
+export const resolveAsset = (path: string): string => {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+
+  // Prevent double-prefixing if already prefixed with BASE_URL
+  if (cleanBase !== '/' && path.startsWith(cleanBase)) {
+    return path;
+  }
+
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return `${cleanBase}${cleanPath}`;
+};
+
 export const portfolioData: PortfolioData = {
   personal: {
     name: "Vindya Somathilake",
@@ -120,8 +142,8 @@ export const portfolioData: PortfolioData = {
     },
     bioShort: "BSc (Hons) Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a passion for modern full-stack development, software craftsmanship, and problem solving.",
     shortIntro: "Dedicated to building functional, scalable, and user-friendly web applications with clean architecture and modern engineering standards.",
-    profileImage: "/images/profile.png",
-    heroImage: "/images/profile1.png",
+    profileImage: resolveAsset('images/profile.png'),
+    heroImage: resolveAsset('images/profile1.png'),
     titleAccent: "Full Stack",
     titleMain: "Developer",
     tagline1: "Passionate Programmer",
@@ -356,7 +378,7 @@ export const portfolioData: PortfolioData = {
     description:
       "Discover my academic journey, professional experiences, technical expertise, and achievements. Download my CV to learn more!",
     buttonText: "Download",
-    resumeUrl: "/Vindya_Somathilake_Resume.pdf",
+    resumeUrl: resolveAsset('Vindya_Somathilake_Resume.pdf'),
     fileName: "Vindya_Somathilake_Resume.pdf",
   },
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { portfolioData } from '../../data/portfolio';
+import { portfolioData, resolveAsset } from '../../data/portfolio';
 
 export const Resume: React.FC = () => {
   const { resume } = portfolioData;
@@ -43,7 +43,7 @@ export const Resume: React.FC = () => {
           className="inline-flex items-center justify-center"
         >
           <a
-            href={resume.resumeUrl}
+            href={resolveAsset(resume.resumeUrl)}
             download={resume.fileName}
             target="_blank"
             rel="noopener noreferrer"
