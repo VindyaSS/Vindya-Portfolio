@@ -143,7 +143,7 @@ export const portfolioData: PortfolioData = {
     bioShort: "BSc (Hons) Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a passion for modern full-stack development, software craftsmanship, and problem solving.",
     shortIntro: "Dedicated to building functional, scalable, and user-friendly web applications with clean architecture and modern engineering standards.",
     profileImage: resolveAsset('images/profile.png'),
-    heroImage: resolveAsset('images/profile1.png'),
+    heroImage: resolveAsset('images/profile2.jpeg'),
     titleAccent: "Full Stack",
     titleMain: "Developer",
     tagline1: "Passionate Programmer",

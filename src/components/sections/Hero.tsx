@@ -62,7 +62,7 @@ export const Hero: React.FC = () => {
           <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-8 text-center bg-[#1a1a1a]">
             <User size={54} className="mb-4 text-neutral-500" />
             <p className="font-display font-bold text-xs uppercase tracking-widest text-white">Profile Photo</p>
-            <p className="text-[11px] text-neutral-500 mt-1">Place image at public/images/profile1.png</p>
+            <p className="text-[11px] text-neutral-500 mt-1">Place image at public/images/profile2.jpeg</p>
           </div>
         )}
       </div>
