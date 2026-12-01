@@ -23,32 +23,55 @@ export const Hero: React.FC = () => {
       id="hero"
       className="relative min-h-screen bg-[#141414] flex flex-col justify-between overflow-hidden"
     >
-      {/* ── MOBILE PORTRAIT BG (shows on small screens) ── */}
+      {/* ── MOBILE / TABLET PORTRAIT BG (shows below lg) ── */}
       <div className="lg:hidden absolute inset-0 z-0">
         {!imageError ? (
-          <div className="relative w-full h-full overflow-hidden">
+          <div className="relative w-full h-full overflow-hidden bg-[#141414]">
             <img
               src={heroImg}
               alt={personal.name}
               onError={() => setImageError(true)}
-              className="w-full h-full object-cover object-[52%_15%]"
+              className="w-full h-full object-cover object-[50%_12%]"
             />
-            {/* Heavy dark overlay for text legibility on mobile */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 pointer-events-none" />
-            {/* Bottom strip fade */}
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 to-transparent pointer-events-none" />
+            {/* Dark gradient overlay for text legibility on mobile & tablet */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/75 via-[#141414]/50 to-[#141414]/85 pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#141414] to-transparent pointer-events-none" />
           </div>
         ) : (
           <div className="w-full h-full bg-[#141414]" />
         )}
       </div>
 
-      {/* ── DESKTOP RIGHT AMBIENT CANVAS ── */}
-      <div
-        className="hidden lg:block absolute inset-y-0 right-0 w-[64%] xl:w-[60%] z-0 overflow-hidden bg-[#141414] pointer-events-none"
-        aria-hidden="true"
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-[#8e9c78]/10 blur-3xl" />
+      {/* ── DESKTOP RIGHT FULL-HEIGHT PHOTO ── */}
+      <div className="hidden lg:block absolute inset-y-0 right-0 w-[64%] xl:w-[60%] z-0 overflow-hidden bg-[#141414]">
+        {!imageError ? (
+          <div className="relative w-full h-full overflow-hidden">
+            <img
+              src={heroImg}
+              alt={personal.name}
+              onError={() => setImageError(true)}
+              className="w-full h-full object-cover object-top filter contrast-[1.03] brightness-[0.98]"
+            />
+            {/* Natural radial & edge blending into #141414 hero background */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 52% 42%, transparent 36%, rgba(20, 20, 20, 0.58) 82%, #141414 100%)',
+              }}
+            />
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#141414]/85 via-[#141414]/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#141414] via-[#141414]/55 to-transparent pointer-events-none" />
+            <div className="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#141414] via-[#141414]/75 to-transparent pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-[#141414] via-[#141414]/65 to-transparent pointer-events-none" />
+          </div>
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-8 text-center bg-[#141414]">
+            <User size={54} className="mb-4 text-neutral-500" />
+            <p className="font-display font-bold text-xs uppercase tracking-widest text-white">Profile Photo</p>
+            <p className="text-[11px] text-neutral-500 mt-1">Place image at public/images/profile2.jpeg</p>
+          </div>
+        )}
       </div>
 
       {/* ── DESKTOP SVG CHEVRON ── */}
@@ -174,39 +197,8 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* ── DESKTOP FRAMED PORTRAIT (sized to native resolution to avoid upscaling blur) ── */}
-          <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 items-center justify-center lg:pl-10 xl:pl-14">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="relative"
-            >
-              {/* Subtle olive offset accent frame */}
-              <div
-                className="absolute top-4 left-4 w-[305px] xl:w-[340px] aspect-square rounded-2xl border border-[#8e9c78]/40 bg-[#8e9c78]/10 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 w-[305px] xl:w-[340px] aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-neutral-900">
-                {!imageError ? (
-                  <img
-                    src={heroImg}
-                    alt={personal.name}
-                    onError={() => setImageError(true)}
-                    className="w-full h-full object-cover object-center scale-[1.03] filter contrast-[1.04] brightness-[1.02]"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-8 text-center bg-[#1a1a1a]">
-                    <User size={54} className="mb-4 text-neutral-500" />
-                    <p className="font-display font-bold text-xs uppercase tracking-widest text-white">Profile Photo</p>
-                    <p className="text-[11px] text-neutral-500 mt-1">Place image at public/images/profile2.jpeg</p>
-                  </div>
-                )}
-                <div className="absolute inset-x-0 bottom-0 h-1.5 bg-[#8e9c78]" />
-              </div>
-            </motion.div>
-          </div>
+          {/* Desktop spacer */}
+          <div className="hidden lg:block lg:col-span-6 xl:col-span-7" />
         </div>
       </div>
 
