@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronUp } from 'lucide-react';
-import { FaGithub, FaLinkedinIn, FaFacebookF, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaMedium, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
 import { portfolioData } from '../../data/portfolio';
 
 export const Footer: React.FC = () => {
@@ -14,8 +14,8 @@ export const Footer: React.FC = () => {
         return <FaGithub size={16} />;
       case 'linkedin':
         return <FaLinkedinIn size={16} />;
-      case 'facebook':
-        return <FaFacebookF size={15} />;
+      case 'medium':
+        return <FaMedium size={16} />;
       case 'whatsapp':
         return <FaWhatsapp size={16} />;
       case 'mail':

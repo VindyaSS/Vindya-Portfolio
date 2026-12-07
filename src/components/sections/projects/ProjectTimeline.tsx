@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Flower2, Car, Dumbbell, Wallet, BookOpen } from 'lucide-react';
+import { Briefcase, Flower2, Car, Dumbbell, Wallet, BookOpen } from 'lucide-react';
 import { ProjectItem } from '../../../data/portfolio';
 import { ProjectCard } from './ProjectCard';
 
@@ -12,6 +12,7 @@ export const ProjectTimeline: React.FC<ProjectTimelineProps> = ({ projects }) =>
   const renderIcon = (iconType: ProjectItem['icon']) => {
     const size = 16;
     switch (iconType) {
+      case 'briefcase': return <Briefcase size={size} />;
       case 'flower':  return <Flower2  size={size} />;
       case 'car':     return <Car      size={size} />;
       case 'dumbbell':return <Dumbbell size={size} />;

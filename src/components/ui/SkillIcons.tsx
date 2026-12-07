@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface IconProps {
   className?: string;
@@ -209,31 +209,34 @@ export const ReactNativeIcon: React.FC<IconProps> = ({ className = '', size = 48
   </svg>
 );
 
-export const NextjsIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 128 128"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="Next.js logo"
-  >
-    <circle cx="64" cy="64" r="64" fill="#000000" />
-    <path
-      d="M86.8 91.5L47.4 41.2H40V86.8H46.6V50.6L82.1 95.8C83.7 94.5 85.3 93.1 86.8 91.5Z"
-      fill="url(#next_grad)"
-    />
-    <rect x="80" y="41.2" width="6.6" height="45.6" fill="#FFFFFF" />
-    <defs>
-      <linearGradient id="next_grad" x1="68" y1="67" x2="90" y2="95" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#FFFFFF" />
-        <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+export const NextjsIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => {
+  const gradId = useId();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 128 128"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      role="img"
+      aria-label="Next.js logo"
+    >
+      <circle cx="64" cy="64" r="64" fill="#000000" />
+      <path
+        d="M86.8 91.5L47.4 41.2H40V86.8H46.6V50.6L82.1 95.8C83.7 94.5 85.3 93.1 86.8 91.5Z"
+        fill={`url(#${gradId})`}
+      />
+      <rect x="80" y="41.2" width="6.6" height="45.6" fill="#FFFFFF" />
+      <defs>
+        <linearGradient id={gradId} x1="68" y1="67" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+};
 
 export const GitHubIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
   <svg
@@ -273,33 +276,36 @@ export const VsCodeIcon: React.FC<IconProps> = ({ className = '', size = 48 }) =
   </svg>
 );
 
-export const IntellijIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="IntelliJ IDEA logo"
-  >
-    <defs>
-      <linearGradient id="ij_grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FE315D" />
-        <stop offset="35%" stopColor="#CB3285" />
-        <stop offset="70%" stopColor="#007ACC" />
-        <stop offset="100%" stopColor="#087CFA" />
-      </linearGradient>
-    </defs>
-    <rect width="100" height="100" rx="20" fill="url(#ij_grad)" />
-    <rect x="8" y="8" width="84" height="84" rx="14" fill="#000000" />
-    <rect x="20" y="68" width="28" height="6" fill="#FE315D" />
-    <text x="24" y="52" fill="#FFFFFF" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="30">
-      IJ
-    </text>
-  </svg>
-);
+export const IntellijIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => {
+  const gradId = useId();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      role="img"
+      aria-label="IntelliJ IDEA logo"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FE315D" />
+          <stop offset="35%" stopColor="#CB3285" />
+          <stop offset="70%" stopColor="#007ACC" />
+          <stop offset="100%" stopColor="#087CFA" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="20" fill={`url(#${gradId})`} />
+      <rect x="8" y="8" width="84" height="84" rx="14" fill="#000000" />
+      <rect x="20" y="68" width="28" height="6" fill="#FE315D" />
+      <text x="24" y="52" fill="#FFFFFF" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="30">
+        IJ
+      </text>
+    </svg>
+  );
+};
 
 export const UbuntuIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
   <svg
@@ -410,30 +416,51 @@ export const PostgresqlIcon: React.FC<IconProps> = ({ className = '', size = 48 
   </svg>
 );
 
-export const CanvaIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
+export const MongoDbIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 100 100"
+    viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     role="img"
-    aria-label="Canva logo"
+    aria-label="MongoDB logo"
   >
-    <defs>
-      <linearGradient id="canva_grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#00C4CC" />
-        <stop offset="100%" stopColor="#7D2AE8" />
-      </linearGradient>
-    </defs>
-    <circle cx="50" cy="50" r="48" fill="url(#canva_grad)" />
     <path
-      d="M48 30c-11 0-20 9-20 20s9 20 20 20c7 0 13-3.6 16.5-9.1l-6.8-4.5C55.4 60 52 62 48 62c-6.6 0-12-5.4-12-12s5.4-12 12-12c4 0 7.4 2 9.7 5.6l6.8-4.5C61 33.6 55 30 48 30z"
-      fill="#FFFFFF"
+      d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"
+      fill="#47A248"
     />
   </svg>
 );
+
+export const CanvaIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => {
+  const gradId = useId();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      role="img"
+      aria-label="Canva logo"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#00C4CC" />
+          <stop offset="100%" stopColor="#7D2AE8" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill={`url(#${gradId})`} />
+      <path
+        d="M48 30c-11 0-20 9-20 20s9 20 20 20c7 0 13-3.6 16.5-9.1l-6.8-4.5C55.4 60 52 62 48 62c-6.6 0-12-5.4-12-12s5.4-12 12-12c4 0 7.4 2 9.7 5.6l6.8-4.5C61 33.6 55 30 48 30z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+};
 
 export const TechnologyIcon: React.FC<{ iconId: string; size?: number; className?: string }> = ({
   iconId,
@@ -475,6 +502,8 @@ export const TechnologyIcon: React.FC<{ iconId: string; size?: number; className
       return <MysqlIcon size={size} className={className} />;
     case 'postgresql':
       return <PostgresqlIcon size={size} className={className} />;
+    case 'mongodb':
+      return <MongoDbIcon size={size} className={className} />;
     case 'canva':
       return <CanvaIcon size={size} className={className} />;
     default:

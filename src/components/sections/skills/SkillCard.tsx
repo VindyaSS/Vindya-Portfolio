@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { SkillCategoryGroup } from '../../../data/portfolio';
+import { SkillCategoryGroup, SkillTechnology } from '../../../data/portfolio';
+import { TechnologyIcon } from '../../ui/SkillIcons';
 import { SkillItem } from './SkillItem';
 
 interface SkillCardProps {
@@ -8,106 +9,34 @@ interface SkillCardProps {
   index: number;
 }
 
+const renderDividerRow = (items: SkillTechnology[], rowPadding = '') => (
+  <div className={`flex flex-wrap justify-center items-center w-full ${rowPadding}`}>
+    {items.map((skill, idx) => (
+      <SkillItem key={skill.name} skill={skill} showDivider={idx < items.length - 1} />
+    ))}
+  </div>
+);
+
 export const SkillCard: React.FC<SkillCardProps> = ({ category, index }) => {
   const { title, skills } = category;
 
-  /**
-   * On mobile (< sm) we render all icons in a wrapping flex-wrap grid so
-   * they never overflow. On sm+ we keep the original divider-row layout.
-   */
-  const renderSkills = () => {
-    // ── Mobile-first: simple wrap grid on xs ─────────────────────────────────
-    // sm+ uses the original divider rows via hidden/sm:flex toggles below
-    return (
-      <>
-        {/* ── XS only: plain centred flex-wrap, no dividers ── */}
-        <div className="flex sm:hidden flex-wrap justify-center gap-y-3 gap-x-1 py-3 w-full">
-          {skills.map((skill) => (
-            <div
-              key={skill.name}
-              className="flex flex-col items-center justify-center px-2 py-2 min-w-[64px]"
-            >
-              <div className="w-10 h-10 flex items-center justify-center mb-2">
-                {/* Re-use TechnologyIcon via dynamic import-free inline */}
-                <SkillItemIcon iconId={skill.iconId} />
-              </div>
-              <span className="text-[10px] text-neutral-500 font-medium text-center leading-tight">
-                {skill.name}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* ── SM+ : original divider row layout ── */}
-        <div className="hidden sm:flex flex-col w-full">
-          {renderSmRows()}
-        </div>
-      </>
-    );
-  };
-
-  /** Original divider-row logic preserved for sm+ screens */
+  /** Splits items into balanced horizontal rows with subtle dividers for sm+ viewports. */
   const renderSmRows = () => {
-    if (skills.length === 1) {
-      return (
-        <div className="flex justify-center items-center py-4 w-full">
-          <SkillItem skill={skills[0]} showDivider={false} />
-        </div>
-      );
-    }
     if (skills.length <= 3) {
-      return (
-        <div className="flex flex-wrap justify-center items-center py-4 w-full">
-          {skills.map((skill, idx) => (
-            <SkillItem key={skill.name} skill={skill} showDivider={idx < skills.length - 1} />
-          ))}
-        </div>
-      );
+      return renderDividerRow(skills, 'py-4');
     }
-    if (skills.length === 7) {
-      const topRow = skills.slice(0, 4);
-      const bottomRow = skills.slice(4);
+
+    if (skills.length === 6 || skills.length === 7) {
+      const splitIndex = skills.length === 7 ? 4 : 3;
       return (
         <div className="flex flex-col w-full gap-5 sm:gap-6 py-2">
-          <div className="flex flex-wrap justify-center items-center w-full">
-            {topRow.map((skill, idx) => (
-              <SkillItem key={skill.name} skill={skill} showDivider={idx < topRow.length - 1} />
-            ))}
-          </div>
-          <div className="flex flex-wrap justify-center items-center w-full">
-            {bottomRow.map((skill, idx) => (
-              <SkillItem key={skill.name} skill={skill} showDivider={idx < bottomRow.length - 1} />
-            ))}
-          </div>
+          {renderDividerRow(skills.slice(0, splitIndex))}
+          {renderDividerRow(skills.slice(splitIndex))}
         </div>
       );
     }
-    if (skills.length === 6) {
-      const topRow = skills.slice(0, 3);
-      const bottomRow = skills.slice(3);
-      return (
-        <div className="flex flex-col w-full gap-5 sm:gap-6 py-2">
-          <div className="flex flex-wrap justify-center items-center w-full">
-            {topRow.map((skill, idx) => (
-              <SkillItem key={skill.name} skill={skill} showDivider={idx < topRow.length - 1} />
-            ))}
-          </div>
-          <div className="flex flex-wrap justify-center items-center w-full">
-            {bottomRow.map((skill, idx) => (
-              <SkillItem key={skill.name} skill={skill} showDivider={idx < bottomRow.length - 1} />
-            ))}
-          </div>
-        </div>
-      );
-    }
-    // Fallback
-    return (
-      <div className="flex flex-wrap justify-center items-center w-full py-2">
-        {skills.map((skill, idx) => (
-          <SkillItem key={skill.name} skill={skill} showDivider={idx < skills.length - 1} />
-        ))}
-      </div>
-    );
+
+    return renderDividerRow(skills, 'py-2');
   };
 
   return (
@@ -126,17 +55,28 @@ export const SkillCard: React.FC<SkillCardProps> = ({ category, index }) => {
 
       {/* Icons */}
       <div className="flex-1 flex items-center justify-center w-full">
-        {renderSkills()}
+        {/* XS only: centered flex-wrap grid without horizontal overflow */}
+        <div className="flex sm:hidden flex-wrap justify-center gap-y-4 gap-x-2 py-2 w-full">
+          {skills.map((skill) => (
+            <div
+              key={skill.name}
+              className="flex flex-col items-center justify-center px-2 py-1.5 basis-[84px] max-w-[112px] shrink-0"
+            >
+              <div className="w-10 h-10 flex items-center justify-center mb-2">
+                <TechnologyIcon iconId={skill.iconId} size={38} />
+              </div>
+              <span className="text-[11px] text-neutral-600 font-medium text-center leading-tight">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* SM+ : original divider-row layout */}
+        <div className="hidden sm:flex flex-col w-full">
+          {renderSmRows()}
+        </div>
       </div>
     </motion.div>
   );
 };
-
-/**
- * Thin inline icon shim — avoids re-importing SkillIcons in a loop.
- * We call the shared TechnologyIcon so we keep all existing SVGs.
- */
-import { TechnologyIcon } from '../../ui/SkillIcons';
-const SkillItemIcon: React.FC<{ iconId: string }> = ({ iconId }) => (
-  <TechnologyIcon iconId={iconId} size={38} />
-);

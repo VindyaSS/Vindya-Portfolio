@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDownRight, User } from 'lucide-react';
 import {
   FaGithub,
   FaLinkedinIn,
-  FaFacebookF,
+  FaMedium,
   FaEnvelope,
   FaWhatsapp
 } from 'react-icons/fa';
@@ -163,8 +163,8 @@ export const Hero: React.FC = () => {
                 <a href={getSocialUrl('linkedin')} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="hover:text-[#8e9c78] hover:-translate-y-0.5 transition-all">
                   <FaLinkedinIn />
                 </a>
-                <a href={getSocialUrl('facebook')} target="_blank" rel="noopener noreferrer" aria-label="Facebook Profile" className="hover:text-[#8e9c78] hover:-translate-y-0.5 transition-all">
-                  <FaFacebookF />
+                <a href={getSocialUrl('medium')} target="_blank" rel="noopener noreferrer" aria-label="Medium Blog" className="hover:text-[#8e9c78] hover:-translate-y-0.5 transition-all">
+                  <FaMedium />
                 </a>
                 <a href={getSocialUrl('email')} aria-label="Email Address" className="hover:text-[#8e9c78] hover:-translate-y-0.5 transition-all">
                   <FaEnvelope />
