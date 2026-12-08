@@ -43,7 +43,7 @@ export const Hero: React.FC = () => {
             <div className="h-[220px] flex flex-col items-center justify-center text-neutral-600 p-6 text-center">
               <User size={44} className="mb-3 text-neutral-500" />
               <p className="font-display font-bold text-xs uppercase tracking-widest text-neutral-800">Profile Photo</p>
-              <p className="text-[11px] text-neutral-600 mt-1">Place image at public/images/profile2.png</p>
+              <p className="text-[11px] text-neutral-600 mt-1">Place image at public/images/profile2.webp</p>
             </div>
           )}
         </div>
@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
           <div className="w-full h-full flex flex-col items-center justify-center text-neutral-600 p-8 text-center bg-[#c0c1c5]">
             <User size={54} className="mb-4 text-neutral-500" />
             <p className="font-display font-bold text-xs uppercase tracking-widest text-neutral-900">Profile Photo</p>
-            <p className="text-[11px] text-neutral-600 mt-1">Place image at public/images/profile2.png</p>
+            <p className="text-[11px] text-neutral-600 mt-1">Place image at public/images/profile2.webp</p>
           </div>
         )}
       </div>

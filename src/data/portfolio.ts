@@ -15,10 +15,17 @@ export interface SkillTechnology {
   iconId: string;
 }
 
+export interface SkillGroup {
+  title: string;
+  skills: SkillTechnology[];
+}
+
 export interface SkillCategoryGroup {
   id: string;
   title: string;
   skills: SkillTechnology[];
+  /** Optional sub-sections; when present the card renders these instead of a single icon grid. */
+  groups?: SkillGroup[];
 }
 
 export interface SkillItem {
@@ -144,8 +151,8 @@ export const portfolioData: PortfolioData = {
     },
     bioShort: "BSc (Hons) Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a passion for modern full-stack development, software craftsmanship, and problem solving.",
     shortIntro: "Dedicated to building functional, scalable, and user-friendly web applications with clean architecture and modern engineering standards.",
-    profileImage: resolveAsset('images/profile.png'),
-    heroImage: resolveAsset('images/profile2.png'),
+    profileImage: resolveAsset('images/profile.webp'),
+    heroImage: resolveAsset('images/profile2.webp'),
     titleAccent: "Full Stack",
     titleMain: "Developer",
     tagline1: "Passionate Programmer",
@@ -183,7 +190,7 @@ export const portfolioData: PortfolioData = {
     { name: "ABOUT", href: "#about" },
     { name: "SKILLS", href: "#skills" },
     { name: "PROJECTS", href: "#projects" },
-    { name: "RESUME", href: "#resume" },
+    // { name: "RESUME", href: "#resume" },
     { name: "CONTACT", href: "#contact" },
   ],
 
@@ -236,6 +243,24 @@ export const portfolioData: PortfolioData = {
       {
         id: "web-development",
         title: "Web Development",
+        groups: [
+          {
+            title: "Web Technologies",
+            skills: [
+              { name: "HTML5", iconId: "html5" },
+              { name: "CSS3", iconId: "css3" },
+            ],
+          },
+          {
+            title: "Frameworks & Libraries",
+            skills: [
+              { name: "Spring Boot", iconId: "springboot" },
+              { name: "React.js", iconId: "react" },
+              { name: "React Native", iconId: "reactnative" },
+              { name: "Next.js", iconId: "nextjs" },
+            ],
+          },
+        ],
         skills: [
           { name: "HTML5", iconId: "html5" },
           { name: "CSS3", iconId: "css3" },

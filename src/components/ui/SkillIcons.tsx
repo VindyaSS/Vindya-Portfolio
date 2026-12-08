@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { resolveAsset } from '../../data/portfolio';
 
 interface IconProps {
   className?: string;
@@ -332,25 +333,6 @@ export const UbuntuIcon: React.FC<IconProps> = ({ className = '', size = 48 }) =
   </svg>
 );
 
-export const PostmanIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="Postman logo"
-  >
-    <circle cx="50" cy="50" r="48" fill="#FF6C37" />
-    {/* Stylized Postman Spaceman */}
-    <path
-      d="M32 58l18-18 6 6-12 12h18v8H32v-8zm24-28a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-4 36l12-12 6 6-12 12-6-6z"
-      fill="#FFFFFF"
-    />
-  </svg>
-);
 
 export const SwaggerIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
   <svg
@@ -372,48 +354,40 @@ export const SwaggerIcon: React.FC<IconProps> = ({ className = '', size = 48 }) 
 );
 
 export const MysqlIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
-  <svg
+  <img
+    src={resolveAsset('images/skills/mysql.png')}
     width={size}
     height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="MySQL logo"
-  >
-    <path
-      d="M87.2 55.4c-1.8-6.1-5.7-11.4-11-15-5.3-3.6-11.8-5.2-18.2-4.5-12.8 1.4-23.7 9.8-28.7 21.7-2.5 6-3.4 12.6-2.5 19.1.9 6.5 3.8 12.6 8.3 17.3 4.5 4.7 10.4 7.9 16.8 9.1 6.4 1.2 13.1.4 19.1-2.3 6-2.7 11-7.2 14.2-12.9 3.2-5.7 4.5-12.3 3.7-18.8-.2-2.3-.7-4.5-1.7-6.7zm-22.4 18.2c-4.1 0-7.4-3.3-7.4-7.4s3.3-7.4 7.4-7.4 7.4 3.3 7.4 7.4-3.3 7.4-7.4 7.4z"
-      fill="#00758F"
-    />
-    <path
-      d="M26.4 22.8c-2.1 4.5-3.2 9.5-3.2 14.5 0 9.2 3.7 18 10.2 24.5 6.5 6.5 15.3 10.2 24.5 10.2 6.8 0 13.4-2 19-5.7-3.4 5.7-8.4 10.2-14.4 12.9-6 2.7-12.7 3.5-19.1 2.3-6.4-1.2-12.3-4.4-16.8-9.1-4.5-4.7-7.4-10.8-8.3-17.3-.9-6.5 0-13.1 2.5-19.1 2.5-5.9 6.5-11.1 11.6-14.8-2-.5-4-1-6-1.5z"
-      fill="#F29111"
-    />
-  </svg>
+    alt="MySQL logo"
+    className={`object-contain select-none ${className}`}
+    loading="lazy"
+    draggable={false}
+  />
+);
+
+
+export const PostmanIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
+  <img
+    src={resolveAsset('images/skills/postman.png')}
+    width={size}
+    height={size}
+    alt="Postman logo"
+    className={`object-contain select-none ${className}`}
+    loading="lazy"
+    draggable={false}
+  />
 );
 
 export const PostgresqlIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (
-  <svg
+  <img
+    src={resolveAsset('images/skills/postgresql.png')}
     width={size}
     height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="PostgreSQL logo"
-  >
-    <path
-      d="M50 10C34 10 24 22 24 37c0 10 5 18 12 24v17c0 2 2 4 4 4h20c2 0 4-2 4-4V61c7-6 12-14 12-24 0-15-10-27-26-27zm-11 36c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm22 0c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"
-      fill="#336791"
-    />
-    <path
-      d="M44 65c0 4-4 8-9 8s-9-4-9-8c0-5 6-8 9-11 3 3 9 6 9 11zm30 0c0-5-6-8-9-11-3 3-9 6-9 11 0 4 4 8 9 8s9-4 9-8z"
-      fill="#4169E1"
-      opacity="0.8"
-    />
-  </svg>
+    alt="PostgreSQL logo"
+    className={`object-contain select-none ${className}`}
+    loading="lazy"
+    draggable={false}
+  />
 );
 
 export const MongoDbIcon: React.FC<IconProps> = ({ className = '', size = 48 }) => (

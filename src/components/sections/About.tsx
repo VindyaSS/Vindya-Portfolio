@@ -43,7 +43,7 @@ export const About: React.FC = () => {
               ) : (
                 <div className="aspect-[3/4] flex flex-col items-center justify-center bg-neutral-100 p-8 text-center text-neutral-400">
                   <p className="text-xs uppercase tracking-widest font-bold text-neutral-500 mb-2">Profile Photo</p>
-                  <code className="text-[11px] font-mono text-neutral-400">public/images/profile.png</code>
+                  <code className="text-[11px] font-mono text-neutral-400">public/images/profile.webp</code>
                 </div>
               )}
               {/* Accent bar */}
