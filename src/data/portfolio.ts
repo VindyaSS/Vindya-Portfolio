@@ -175,7 +175,7 @@ export const portfolioData: PortfolioData = {
       name: "Vindya Somathilake",
       url: "https://www.linkedin.com/in/vindya-somathilake-9729963a0/",
     },
-    aboutBio: "Hi, I'm Vindya, a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a strong passion for software development and technology. My interests lie in modern web development, particularly frontend and backend development using React.js and Spring Boot. I enjoy building innovative, user-friendly, and practical digital solutions while exploring emerging technologies and frameworks. I am committed to continuous learning, improving my technical skills, and collaborating on meaningful projects that create a positive impact.",
+    aboutBio: "Hi, I'm Vindya, a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a strong passion for software development. I am interested in modern web development, particularly frontend and backend development using React.js and Spring Boot. I enjoy building innovative, user-friendly, and practical digital solutions while exploring emerging technologies and frameworks. I am committed to continuous learning, improving my technical skills, and collaborating on meaningful projects that create a positive impact.",
     infoDetails: [
       { label: "Name", value: "Vindya Somathilake" },
       { label: "Degree", value: "BSc (Hons) Computer Science and Technology" },
