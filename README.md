@@ -3,7 +3,6 @@
 A responsive personal portfolio website showcasing my software development projects, technical skills, education, and professional journey as a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka.
 Live Website
 
-Live Website
 Explore my portfolio — www.vindyas.me
 
 Technologies Used
