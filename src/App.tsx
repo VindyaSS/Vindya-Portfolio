@@ -7,10 +7,14 @@ import { Projects } from './components/sections/Projects';
 // import { Resume } from './components/sections/Resume';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
+import { Snowfall } from './components/ui/Snowfall';
 
 export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#0d0d0d] text-neutral-100 selection:bg-black selection:text-white">
+      {/* Snowfall overlay (non-interactive, respects reduced motion) */}
+      <Snowfall />
+
       {/* 1. Header / Navbar */}
       <Navbar />
 
