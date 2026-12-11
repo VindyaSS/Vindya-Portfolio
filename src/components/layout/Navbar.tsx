@@ -12,7 +12,7 @@ export const Navbar: React.FC = () => {
       setIsScrolled(window.scrollY > 30);
 
       // Detect active section for indicator underline
-      const sections = ['hero', 'about', 'skills', 'projects', /* 'resume', */ 'contact'];
+      const sections = ['hero', 'about', 'skills', 'projects', 'resume', 'contact'];
       const scrollPosition = window.scrollY + 160;
 
       for (const section of sections) {

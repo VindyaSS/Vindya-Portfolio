@@ -4,7 +4,7 @@ import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Skills } from './components/sections/Skills';
 import { Projects } from './components/sections/Projects';
-// import { Resume } from './components/sections/Resume';
+import { Resume } from './components/sections/Resume';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { Snowfall } from './components/ui/Snowfall';
@@ -32,8 +32,8 @@ export const App: React.FC = () => {
         {/* 5. Projects Section */}
         <Projects />
 
-        {/* 6. Resume Section (temporarily commented out until resume is ready) */}
-        {/* <Resume /> */}
+        {/* 6. Resume Section */}
+        <Resume />
 
         {/* 7. Contact Me Section */}
         <Contact />

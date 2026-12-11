@@ -190,7 +190,7 @@ export const portfolioData: PortfolioData = {
     { name: "ABOUT", href: "#about" },
     { name: "SKILLS", href: "#skills" },
     { name: "PROJECTS", href: "#projects" },
-    // { name: "RESUME", href: "#resume" },
+    { name: "RESUME", href: "#resume" },
     { name: "CONTACT", href: "#contact" },
   ],
 
